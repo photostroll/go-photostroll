@@ -37,7 +37,6 @@ func MeetingLoc(desc, loc string) string {
 
 	m := meetingAtReg.FindStringSubmatch(desc)
 	b := GetBorough(loc)
-	//fmt.Printf("Borough: %s\n", b)
 	if len(m) == 0 {
 		locParts := strings.Split(loc, ",")
 		if len(locParts) == 0 {
@@ -54,7 +53,6 @@ func MeetingLoc(desc, loc string) string {
 
 func GetBorough(loc string) string {
 	parts := strings.Split(loc, ", ")
-	fmt.Println(strings.Join(parts[:len(parts)-1], "|"))
 	b := parts[len(parts)-3]
 	if parts[len(parts)-2] != "NY" {
 		return b
